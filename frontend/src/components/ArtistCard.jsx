@@ -1,8 +1,10 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Link } from "react-router-dom"
 import { MapPin } from "lucide-react"
+import { useState } from "react"
 
 const ArtistCard = ({ artist }) => {
+  const [imgError, setImgError] = useState(false)
   const primaryColor = artist.theme?.primaryColor || "#d1d5db"
   const backgroundColor = artist.theme?.backgroundColor || "#ffffff"
   const fontFamily = artist.theme?.fontFamily || "inherit"
@@ -17,13 +19,21 @@ const ArtistCard = ({ artist }) => {
         style={{ backgroundColor, fontFamily }}
       >
         {/* Immagine sopra: altezza fissa, copre tutta la larghezza */}
-        <div className="relative w-full h-52 sm:h-60 md:h-56">
-          <img
-            src={artist.avatar}
-            alt={artist.name}
-            className="w-full h-full object-cover"
-          />
-        </div>
+<div className="relative w-full h-52 sm:h-60 md:h-56">
+  {artist.avatar && !imgError ?(
+    <img
+    onError={() => setImgError(true) 
+    }
+      src={artist.avatar}
+      alt={artist.name}
+      className="w-full h-full object-cover"
+    />
+  ) : (
+    <div className="w-full h-full bg-muted flex items-center justify-center text-5xl font-bold">
+      {artist?.name?.[0] || "A"}
+    </div>
+  )}
+</div>
 
         {/* Contenuto testo */}
         <CardContent className="pt-3 pb-4 px-4 space-y-2 flex-1 flex flex-col justify-between">
