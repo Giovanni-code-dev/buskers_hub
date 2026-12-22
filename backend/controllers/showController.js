@@ -75,8 +75,7 @@ export const updateShow = async (req, res, next) => {
     //  Se riceviamo nuove immagini, cancelliamo le vecchie e salviamo le nuove
     if (req.files && req.files.length > 0) {
       // Elimina le immagini esistenti da Cloudinary
-      const publicIdsToDelete = show.images.map(img => img.public_id).filter(Boolean)
-      await deleteImagesFromCloudinaryList(publicIdsToDelete)
+      await deleteImagesFromCloudinaryList(show.images)
 
       // Carica le nuove immagini
       const uploadedImages = await uploadMultipleImages(req.files, "shows")
