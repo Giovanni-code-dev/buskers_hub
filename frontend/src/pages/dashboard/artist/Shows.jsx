@@ -88,7 +88,7 @@ const Shows = () => {
     formData.append("category", newShow.category)
     formData.append("durationMinutes", newShow.durationMinutes)
 
-    if (file?.length > 0) {
+    if (!isEdit && file?.length > 0) {
       file.forEach((f) => formData.append("images", f))
     }
 
@@ -105,11 +105,28 @@ const Shows = () => {
       const saved = await res.json()
 
       if (isEdit) {
-        setShows((prev) => prev.map((s) => (s._id === editId ? saved.show : s)))
-        toast({ title: "Modificato", description: "Spettacolo aggiornato", variant: "default" })
+      let updatedShow = saved.show
+
+      if (file?.length > 0) {
+      const imgData = new FormData()
+      file.forEach((f) => imgData.append("images", f))
+
+      const resImg = await fetch(`${import.meta.env.VITE_BACKEND_URL}/shows/${editId}/images`, {
+        method: "PATCH",
+        headers: { Authorization: `Bearer ${user?.token}` },
+        body: imgData,
+      })
+      if (!resImg.ok) throw new Error("Errore nel caricamento delle immagini")
+
+      const imgSaved = await resImg.json()
+      updatedShow = { ...updatedShow, images: imgSaved.images }
+      }
+
+      setShows((prev) => prev.map((s) => (s._id === editId ? updatedShow : s)))
+      toast({ title: "Modificato", description: "Spettacolo aggiornato", variant: "default" })
       } else {
-        setShows((prev) => [saved, ...prev])
-        toast({ title: "Aggiunto", description: "Spettacolo aggiunto", variant: "default" })
+      setShows((prev) => [saved, ...prev])
+      toast({ title: "Aggiunto", description: "Spettacolo aggiunto", variant: "default" })
       }
 
       resetForm()
