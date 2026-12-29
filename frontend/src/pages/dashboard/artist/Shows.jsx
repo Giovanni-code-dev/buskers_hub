@@ -353,7 +353,7 @@ const Shows = () => {
         {shows.map((show) => {
           const coverImage = show.images?.find((img) => img.isCover) || show.images?.[0]
           return (
-            <Card key={show._id} className="shadow-md flex flex-col h-[360px]">
+            <Card key={show._id} className="shadow-md flex flex-col   min-h-[360px]">
               {coverImage && (
                 <img
                   src={coverImage.url}
@@ -364,7 +364,7 @@ const Shows = () => {
               <CardContent className="p-0 flex-1 flex flex-col">
                 <div className="flex flex-col justify-between flex-1 p-4">
                   <div className="space-y-1">
-                    <h2 className="text-lg font-semibold">{show.title}</h2>
+                    <h2 className="text-lg font-semibold break-words">{show.title}</h2>
                     <p className="text-sm text-muted-foreground line-clamp-2">
                       {show.description}
                     </p>
