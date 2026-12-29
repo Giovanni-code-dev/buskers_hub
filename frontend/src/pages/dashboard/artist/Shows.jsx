@@ -342,8 +342,17 @@ const Shows = () => {
         </div>
 
         <Button type="submit" className="md:col-span-3 w-full">
+          
           {editMode ? "Salva modifiche" : "Aggiungi spettacolo"}
         </Button>
+
+        {editMode && (
+          <Button type="button" variant="outline" className="md:col-span-3 w-full" onClick={resetForm}>
+            Annulla
+          </Button>
+        )}
+
+
       </form>
 
       {loading && <p>Caricamento in corso...</p>}
