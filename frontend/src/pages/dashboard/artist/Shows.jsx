@@ -68,7 +68,7 @@ const Shows = () => {
     setNewShow({
       title: "",
       description: "",
-      category: "altro",
+      category: "",
       durationMinutes: 30,
     })
     setFile([])
@@ -256,7 +256,7 @@ const Shows = () => {
           />
         </div>
 
-        {!editMode && (
+        
           <div>
             <Label htmlFor="category">Categoria</Label>
             <select
@@ -275,7 +275,7 @@ const Shows = () => {
               ))}
             </select>
           </div>
-        )}
+        
 
         <div>
           <Label htmlFor="durationMinutes">Durata (minuti)</Label>
